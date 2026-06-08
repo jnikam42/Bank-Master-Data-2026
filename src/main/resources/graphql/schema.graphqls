@@ -1,0 +1,142 @@
+type RestStatus {
+	responseCode: String
+	responseMessage: String
+}
+
+type BankMasterResponse {
+    responseStatus: RestStatus
+	banks: [Bank]
+}
+
+type CardVendorResponse {
+     responseStatus: RestStatus
+     cardVendors : [CardVendorMaster]
+}
+
+type CardVendorMaster {
+	vnid: String
+	vendorName: String
+	formatType: String
+
+}
+
+type AccountTypeMasterResponse {
+    responseStatus: RestStatus
+    accTypes:[AccountTypeMaster]
+}
+
+type AccountTypeMaster {
+	accShortType: String
+	description: String
+}
+
+type State {
+     id: String
+     name: String
+}
+type StateResponse{
+   responseStatus: RestStatus
+   states: [State]
+}
+
+type DistrictResponse {
+   responseStatus: RestStatus
+   stateId: String
+   districts: [District]
+}
+
+type District {
+    id: String
+    districtName: String
+}
+
+type Bank {
+    responseStatus: RestStatus
+    id: Int
+    bankCode: String
+    name: String
+    mwVersion: String
+    pinMode: String
+    bin: String
+    shortName: String
+    registrationDate: String
+    accNoLength: String
+    securityEmailId: String
+    allowSavToKcc: String
+    allowDebit: String
+    allowKCC: String
+    allowATM: String
+    allowDebitEMV: String
+    allowKCCEMV: String
+    allowPMJDY: String
+    tranFeesSkipAcq: String
+    maxSmsAlertsContacts: String
+    acqId: String
+    contactPerson: String
+    address: String
+    systemAlerts: String
+    txnAlerts: String
+    txnFees: String
+    formatType: String
+    bankType: String
+    npciName: String
+    ecomAuthPageId: String
+    cardType: String
+    cardingFileStructure: String
+    statusChangeDate: String
+    status: String
+    debitCardType: String
+    debitEmvCardType: String
+    kccCardType: String
+    kccEmvCardType: String
+    pmjdyCardType: String
+    pinTries: String
+    jointCardLimit: String
+    softLaunchDate: String
+    disabledDate: String
+    liveDate: String
+    bankSmsCode: String
+    secureIp: String
+    mmidUploadFormat: String
+    lastInstaCardSeq: String
+    cardIssuer: String
+    contactNumber: String
+    prepaidIssuing: String
+    prepaidSponsorbankId: String
+    virtualAccountNumber: String
+    isOncardSarv: String
+    cardsarvMigDate: String
+    isOtpWithdrawal: String
+    otpWithdrawalThreshold: String
+}
+
+type CardTypeResponse{
+  responseStatus: RestStatus
+  cardTypes: [SmtCardTypeMaster]
+}
+
+type SmtCardTypeMaster{
+   cardTypeShortCode: String
+   id: Int
+   description:String
+   displayName:String
+   fileNameInfix:String
+   monthValidity:Int
+   groupType:String
+   accountType:String
+
+}
+
+
+type Query {
+    getAllBanks: BankMasterResponse
+    getByBankId(id: Int!): Bank
+    getAllCardVendors: CardVendorResponse
+    getAllAccountTypes: AccountTypeMasterResponse
+    getAllStates: StateResponse
+    getDistrictByStateId (stateId: String!) : DistrictResponse
+	getByShortName(shortCode: String!): Bank
+	getAllAccountTypesByCards(client: String! , cardType: String!): AccountTypeMasterResponse
+	getAllCardTypes: CardTypeResponse
+
+}

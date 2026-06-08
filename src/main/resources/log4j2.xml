@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+	<Appenders>
+		<Console name="Console" target="SYSTEM_OUT">
+			<PatternLayout
+				pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n" />
+		</Console>
+		<RollingFile name="RollingFile"
+			fileName="../logs/master-data-service.log"
+			filePattern="../logs/master-data-service-%d{yyyy-MM-dd}.log">
+			<PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n" />
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+			</Policies>
+		</RollingFile>
+		
+		<RollingFile name="RollingErrorFile"
+			fileName="../logs/master-data-service_error.log"
+			filePattern="../logs/reward_error.log-%d{yyyy-MM-dd}.log">
+			<PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n" />
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+			</Policies>
+		</RollingFile>
+	</Appenders>
+	<Loggers>
+		<Root level="info">
+            <AppenderRef ref="RollingFile" level="info"/>
+            <AppenderRef ref="RollingErrorFile" level="error"/>
+        </Root>
+        <Logger name="org.springframework.boot" level="info" additivity="false">
+            <AppenderRef ref="Console" />
+        </Logger>
+	</Loggers>
+</Configuration>

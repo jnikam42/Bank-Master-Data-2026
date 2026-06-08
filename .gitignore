@@ -1,0 +1,12 @@
+.project
+.settings/
+**/.classpath
+**/.project
+**/.settings
+**/target
+target/
+.attach*
+**/logs
+logs/
+/.idea
+.idea/
